@@ -1,5 +1,6 @@
 import type React from 'react';
 import { useMemo, useRef, useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   CAMERA_PATTERNS,
   type AudioAnalysisResult,
@@ -8,12 +9,6 @@ import {
 } from '@/types';
 import {
   Activity,
-  Music,
-  Clock,
-  Zap,
-  Clapperboard,
-  Lock,
-  Unlock,
   Play,
   Pause,
   RotateCcw,
@@ -21,6 +16,8 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
+  Lock,
+  Unlock,
 } from 'lucide-react';
 
 const FPS = 30;
@@ -54,14 +51,14 @@ interface BeatTimelineProps {
   onSeek?: (time: number) => void;
   /** 最初に戻るコールバック */
   onResetTime?: () => void;
-  /** 【新設】現在の再生フレームでカットを分割するコールバック */
+  /** 現在の再生フレームでカットを分割するコールバック */
   onSplitCut?: (splitFrame: number) => void;
-  /** 【新設】指定カットを削除して前と結合するコールバック */
+  /** 指定カットを削除して前と結合するコールバック */
   onDeleteCut?: (cutIndex: number) => void;
 }
 
 // ============================================================
-// 表示用定数（カラー＆ラベルマップ）
+// 表示用定数（カラーマップ）
 // ============================================================
 
 const PATTERN_COLORS: Record<CameraPattern, string> = {
@@ -75,19 +72,6 @@ const PATTERN_COLORS: Record<CameraPattern, string> = {
   tilt_up: '#eab308',
   snap_dolly: '#f43f5e',
   slide: '#10b981',
-};
-
-const PATTERN_LABELS: Record<CameraPattern, string> = {
-  wide: '引き',
-  closeup: '寄り',
-  highangle: '俯瞰',
-  lowangle: 'ローアングル',
-  orbit: 'オービット',
-  dolly: 'ドリー',
-  dutch_angle: 'ダッチ',
-  tilt_up: 'ティルト',
-  snap_dolly: 'スナップ',
-  slide: 'スライド',
 };
 
 // ============================================================
@@ -110,11 +94,20 @@ export function BeatTimeline({
   onSplitCut,
   onDeleteCut,
 }: BeatTimelineProps) {
+  const { t } = useTranslation(); // ← 追加
   const cardRefs = useRef<Map<number, HTMLDivElement>>(new Map());
   const [showWaveform, setShowWaveform] = useState(false);
 
   const totalDuration = duration || audio?.duration || 1;
   const currentFrame = Math.floor(currentTime * FPS);
+
+  /** パターンラベル取得ヘルパー */
+  const getPatternLabel = useCallback(
+    (pattern: CameraPattern) => {
+      return t(`timeline.patternShort.${pattern}`, { defaultValue: pattern });
+    },
+    [t]
+  );
 
   const energyBars = useMemo(() => {
     if (!audio || audio.energyCurve.length === 0) return [];
@@ -157,9 +150,7 @@ export function BeatTimeline({
     }
   }, [activePlayingIndex, currentTime]);
 
-  /**
-   * 1フレーム単位のコマ送り・コマ戻しハンドラ
-   */
+  /** 1フレーム単位のコマ送り・コマ戻しハンドラ */
   const handleStepFrame = useCallback(
     (deltaFrames: number) => {
       const nextTime = Math.max(0, Math.min(totalDuration, currentTime + deltaFrames * (1 / FPS)));
@@ -168,9 +159,7 @@ export function BeatTimeline({
     [currentTime, totalDuration, onSeek]
   );
 
-  /**
-   * キーボードの「← / →」キーで1フレームコマ送り/コマ戻し
-   */
+  /** キーボードの「← / →」キーで1フレームコマ送り/コマ戻し */
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
@@ -195,21 +184,22 @@ export function BeatTimeline({
   }, [handleStepFrame]);
 
   // 時間表記フォーマット (例: 01:23.4)
-  const formatTime = (t: number) => {
-    const m = Math.floor(t / 60);
-    const s = Math.floor(t % 60);
-    const ms = Math.floor((t % 1) * 10);
+  const formatTime = (timeVal: number) => {
+    const m = Math.floor(timeVal / 60);
+    const s = Math.floor(timeVal % 60);
+    const ms = Math.floor((timeVal % 1) * 10);
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}.${ms}`;
   };
 
-  const playheadPct = totalDuration > 0 ? Math.min(100, Math.max(0, (currentTime / totalDuration) * 100)) : 0;
+  const playheadPct =
+    totalDuration > 0 ? Math.min(100, Math.max(0, (currentTime / totalDuration) * 100)) : 0;
 
   if (!audio) {
     return (
       <div className="flex items-center justify-center rounded-xl border border-slate-700/40 bg-slate-800/20 p-6">
         <div className="text-center">
           <Activity size={24} className="mx-auto mb-1.5 text-slate-700" />
-          <p className="text-xs text-slate-600">音声を解析するとここにタイムラインが表示されます</p>
+          <p className="text-xs text-slate-600">{t('timeline.placeholder')}</p>
         </div>
       </div>
     );
@@ -227,17 +217,17 @@ export function BeatTimeline({
             type="button"
             onClick={onResetTime}
             className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-200"
-            title="最初に戻る"
+            title={t('timeline.resetToStart')}
           >
             <RotateCcw size={13} />
           </button>
 
-          {/* 【新設】コマ戻しボタン (-1フレーム) */}
+          {/* コマ戻しボタン (-1フレーム) */}
           <button
             type="button"
             onClick={() => handleStepFrame(-1)}
             className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-cyan-300"
-            title="1フレーム戻る (←キー)"
+            title={t('timeline.stepBack')}
           >
             <ChevronLeft size={15} />
           </button>
@@ -247,17 +237,17 @@ export function BeatTimeline({
             type="button"
             onClick={onTogglePlay}
             className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm shadow-cyan-500/20 transition-all hover:brightness-110 active:scale-95"
-            title={isPlaying ? '一時停止 (Space)' : '再生 (Space)'}
+            title={isPlaying ? t('timeline.pause') : t('timeline.play')}
           >
             {isPlaying ? <Pause size={13} /> : <Play size={13} className="ml-0.5" />}
           </button>
 
-          {/* 【新設】コマ送りボタン (+1フレーム) */}
+          {/* コマ送りボタン (+1フレーム) */}
           <button
             type="button"
             onClick={() => handleStepFrame(1)}
             className="rounded p-1 text-slate-400 transition-colors hover:bg-slate-800 hover:text-cyan-300"
-            title="1フレーム進む (→キー)"
+            title={t('timeline.stepForward')}
           >
             <ChevronRight size={15} />
           </button>
@@ -288,16 +278,16 @@ export function BeatTimeline({
 
         {/* 右側: 分割ボタン ＆ 波形トグル ＆ サマリー */}
         <div className="flex items-center gap-2">
-          {/* 【新設】カット分割ボタン (スプリット ✂) */}
+          {/* カット分割ボタン (スプリット ✂) */}
           {cuts.length > 0 && (
             <button
               type="button"
               onClick={() => onSplitCut?.(currentFrame)}
               className="flex items-center gap-1 rounded bg-cyan-950/80 px-2 py-1 text-[11px] font-medium text-cyan-300 border border-cyan-700/60 transition-all hover:bg-cyan-900/60 hover:border-cyan-400 shadow-sm"
-              title="現在の再生フレーム位置でカットを2つに分割"
+              title={t('timeline.splitCutTooltip')}
             >
               <Scissors size={12} className="text-cyan-400" />
-              <span>ここで分割</span>
+              <span>{t('timeline.splitCut')}</span>
             </button>
           )}
 
@@ -306,18 +296,18 @@ export function BeatTimeline({
             type="button"
             onClick={() => setShowWaveform(!showWaveform)}
             className={`flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium transition-all ${showWaveform
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                : 'bg-slate-800/80 text-slate-400 hover:bg-slate-700/60 hover:text-slate-200 border border-slate-700/50'
+              ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+              : 'bg-slate-800/80 text-slate-400 hover:bg-slate-700/60 hover:text-slate-200 border border-slate-700/50'
               }`}
-            title="エネルギー波形の表示/非表示を切り替え"
+            title={t('timeline.waveformTooltip')}
           >
             <Activity size={12} />
-            <span>波形</span>
+            <span>{t('timeline.waveform')}</span>
           </button>
 
           <div className="hidden sm:flex items-center gap-1 text-[11px] text-slate-400 border-l border-slate-700/60 pl-2">
             <span className="font-bold text-green-400">{cuts.length}</span>
-            <span className="text-slate-500">カット</span>
+            <span className="text-slate-500">{t('timeline.cutsCount')}</span>
           </div>
         </div>
       </div>
@@ -372,16 +362,20 @@ export function BeatTimeline({
                       onClick={() => onSelectCut?.(cut)}
                       className="group absolute bottom-0 top-0 flex cursor-pointer flex-col items-center justify-end"
                       style={{ left: `${pct}%`, transform: 'translateX(-50%)' }}
-                      title={`#${cut.index + 1} (${cut.time.toFixed(2)}秒): ${PATTERN_LABELS[cut.pattern] ?? cut.pattern
-                        }${cut.isLocked ? ' [固定中]' : ''}（クリックでジャンプ）`}
+                      title={t('timeline.cutTooltip', {
+                        number: cut.index + 1,
+                        time: cut.time.toFixed(2),
+                        pattern: getPatternLabel(cut.pattern),
+                        locked: cut.isLocked ? t('timeline.lockedTag') : '',
+                      })}
                     >
                       {cut.isLocked && (
                         <div className="mb-0.5 h-1 w-1 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400" />
                       )}
                       <div
                         className={`rounded-t transition-all ${isSelected
-                            ? 'w-2.5 ring-2 ring-white brightness-125'
-                            : 'w-1.5 group-hover:scale-y-110 group-hover:brightness-110'
+                          ? 'w-2.5 ring-2 ring-white brightness-125'
+                          : 'w-1.5 group-hover:scale-y-110 group-hover:brightness-110'
                           }`}
                         style={{
                           backgroundColor: color,
@@ -416,7 +410,7 @@ export function BeatTimeline({
               return (
                 <div key={pattern} className="flex items-center gap-1">
                   <div className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
-                  <span className="text-[10px] text-slate-500">{PATTERN_LABELS[p]}</span>
+                  <span className="text-[10px] text-slate-500">{getPatternLabel(p)}</span>
                 </div>
               );
             })}
@@ -442,18 +436,25 @@ export function BeatTimeline({
                     }}
                     onClick={() => onSelectCut?.(cut)}
                     className={`flex min-w-[125px] cursor-pointer flex-col justify-between rounded-lg border p-2 transition-all ${isSelected
-                        ? 'border-cyan-400 bg-cyan-950/40 shadow-lg shadow-cyan-500/20 ring-2 ring-cyan-400'
-                        : isPlayingCut
-                          ? 'border-red-500/80 bg-red-950/20 shadow-md shadow-red-500/10'
-                          : isLocked
-                            ? 'border-cyan-500/60 bg-cyan-950/20 shadow-sm shadow-cyan-500/10 hover:border-cyan-400'
-                            : 'border-slate-700/50 bg-slate-800/40 hover:border-slate-500 hover:bg-slate-800/60'
+                      ? 'border-cyan-400 bg-cyan-950/40 shadow-lg shadow-cyan-500/20 ring-2 ring-cyan-400'
+                      : isPlayingCut
+                        ? 'border-red-500/80 bg-red-950/20 shadow-md shadow-red-500/10'
+                        : isLocked
+                          ? 'border-cyan-500/60 bg-cyan-950/20 shadow-sm shadow-cyan-500/10 hover:border-cyan-400'
+                          : 'border-slate-700/50 bg-slate-800/40 hover:border-slate-500 hover:bg-slate-800/60'
                       }`}
                   >
-                    {/* カード上部: 番号 ＋ PLAYバッジ ＋ 【新設】削除ボタン ＆ 開始秒数 */}
+                    {/* カード上部: 番号 ＋ PLAYバッジ ＋ 削除ボタン ＆ 開始秒数 */}
                     <div className="flex items-center justify-between text-[11px]">
                       <div className="flex items-center gap-1">
-                        <span className={`font-bold ${isSelected ? 'text-cyan-300' : isPlayingCut ? 'text-red-300' : 'text-slate-300'}`}>
+                        <span
+                          className={`font-bold ${isSelected
+                            ? 'text-cyan-300'
+                            : isPlayingCut
+                              ? 'text-red-300'
+                              : 'text-slate-300'
+                            }`}
+                        >
                           #{cut.index + 1}
                         </span>
                         {isPlayingCut && (
@@ -466,7 +467,7 @@ export function BeatTimeline({
 
                       <div className="flex items-center gap-1.5">
                         <span className="text-[10px] text-slate-500">{cut.time.toFixed(1)}s</span>
-                        {/* 【新設】カット削除（前と結合）ボタン */}
+                        {/* カット削除（前と結合）ボタン */}
                         {canDelete && (
                           <button
                             type="button"
@@ -475,7 +476,7 @@ export function BeatTimeline({
                               onDeleteCut?.(cut.index);
                             }}
                             className="rounded p-0.5 text-slate-500 transition-colors hover:bg-red-500/20 hover:text-red-400"
-                            title="このカットを削除して前のカットと結合"
+                            title={t('timeline.deleteCutTooltip')}
                           >
                             <Trash2 size={11} />
                           </button>
@@ -494,7 +495,7 @@ export function BeatTimeline({
                       >
                         {CAMERA_PATTERNS.map((p) => (
                           <option key={p.type} value={p.type}>
-                            {p.label}
+                            {getPatternLabel(p.type)}
                           </option>
                         ))}
                       </select>
@@ -507,19 +508,19 @@ export function BeatTimeline({
                         onToggleLock?.(cut.index);
                       }}
                       className={`flex w-full items-center justify-center gap-1 rounded py-0.5 text-[10px] font-medium transition-all ${isLocked
-                          ? 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30'
-                          : 'bg-slate-700/30 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
+                        ? 'bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30'
+                        : 'bg-slate-700/30 text-slate-400 hover:bg-slate-700/50 hover:text-slate-200'
                         }`}
                     >
                       {isLocked ? (
                         <>
                           <Lock size={11} className="text-cyan-400" />
-                          <span>固定中</span>
+                          <span>{t('timeline.locked')}</span>
                         </>
                       ) : (
                         <>
                           <Unlock size={11} />
-                          <span>固定する</span>
+                          <span>{t('timeline.lock')}</span>
                         </>
                       )}
                     </button>

@@ -1,0 +1,230 @@
+{
+  "app": {
+    "title": "VMD Camera Generator",
+    "subtitle": "Auto Camera Motion Generator for MMD"
+  },
+  "header": {
+    "undo": "Undo",
+    "redo": "Redo",
+    "saveProject": "Save",
+    "saveProjectTooltip": "Save Project",
+    "saveProjectDisabled": "Available after generation",
+    "loadProject": "Load",
+    "loadProjectTooltip": "Load Project",
+    "loadProjectDisabled": "Set VMD and Audio to load project",
+    "reset": "Reset",
+    "help": "Help"
+  },
+  "main": {
+    "previewPlaceholderTitle": "3D Camera Preview",
+    "previewPlaceholderDesc": "Load VMD & Audio and generate to preview realtime 3D motion here",
+    "step1Title": "File Input",
+    "vmdDetected": "VMD detected ({{count}} frames)",
+    "modelDetected": "{{name}}: Eye height auto-applied ({{bone}} Y: {{height}})",
+    "settingsTitle": "Camera Settings",
+    "generateBtn": "Generate Camera Motion",
+    "generatingBtn": "Generating...",
+    "needBothFiles": "Please upload both VMD and Audio files",
+    "needVmd": "Please upload dance motion (VMD)",
+    "needAudio": "Please upload an audio file",
+    "framesGenerated": "{{count}} keyframes generated",
+    "cutsReady": "{{count}} cuts / VMD ready",
+    "downloadVmd": "Download VMD",
+    "analyzingAudio": "Analyzing audio...",
+    "generatingCamera": "Generating camera work...",
+    "done": "Done",
+    "rebuildingTimeline": "Rebuilding timeline from project file...",
+    "confirmFileMismatch": "The current files do not match the saved project.\n\n[Saved Files]\n- Audio: {{audio}}\n- VMD: {{vmd}}\n\nLoading may cause camera timing desync. Do you want to continue?",
+    "importFailed": "Failed to load project.",
+    "generationFailed": "An error occurred during generation."
+  },
+  "dropzone": {
+    "vmdLabel": "Character VMD",
+    "vmdDesc": "Upload .vmd file",
+    "audioLabel": "Audio File",
+    "audioDesc": "Upload .wav or .mp3",
+    "modelLabel": "Model (Optional)",
+    "modelDesc": "Auto-detect eye height with .pmx/.pmd",
+    "dropOrClick": "Drop or click to browse",
+    "removeFile": "Remove file"
+  },
+  "settings": {
+    "cameraMode": "Camera Mode",
+    "modeAuto": "Auto Directing",
+    "modeFixed": "Front Fixed",
+    "fixedBannerTitle": "Motion Distribution & Preview Mode",
+    "fixedBannerDesc": "Disables cut switching; keeps front view smoothly tracking Center + Mother horizontally (height fixed).",
+    "targetBone": "Target Bone (Tracked)",
+    "bones": {
+      "センター": "center",
+      "全ての親": "master",
+      "上半身": "upper body",
+      "頭": "head"
+    },
+    "beatSensitivity": "Beat Sensitivity",
+    "sensitivityLow": "Low (Fewer cuts)",
+    "sensitivityHigh": "High (Frequent cuts)",
+    "cutInterval": "Min Cut Interval",
+    "seconds": "{{val}}s",
+    "intensity": "Camera Intensity (Scale)",
+    "intensityLow": "Subtle (30%)",
+    "intensityHigh": "Intense (200%)",
+    "baseDistance": "Base Distance",
+    "closeupDistance": "Close-up Distance",
+    "closeHint": "Closer",
+    "farHint": "Farther",
+    "fov": "Field of View (FOV)",
+    "eyeHeight": "Eye Height",
+    "heightLow": "Low",
+    "heightHigh": "High",
+    "patternsTitle": "Camera Patterns",
+    "patterns": {
+      "wide": {
+        "label": "Wide",
+        "desc": "Standard wide framing capturing full body"
+      },
+      "closeup": {
+        "label": "Close-up",
+        "desc": "Focuses on upper body and expressions"
+      },
+      "highangle": {
+        "label": "High-angle",
+        "desc": "Three-dimensional top-down perspective"
+      },
+      "lowangle": {
+        "label": "Low-angle",
+        "desc": "Dynamic upward-looking angle"
+      },
+      "orbit": {
+        "label": "Orbit",
+        "desc": "Rotates smoothly around character"
+      },
+      "dolly": {
+        "label": "Dolly",
+        "desc": "Moves smoothly forward or backward"
+      },
+      "dutch_angle": {
+        "label": "Dutch-angle",
+        "desc": "Tilted camera angle for dramatic impact"
+      },
+      "tilt_up": {
+        "label": "Tilt-up",
+        "desc": "Vertical sweep from feet to face"
+      },
+      "snap_dolly": {
+        "label": "Snap-dolly",
+        "desc": "Instant zoom in/out synced with beat"
+      },
+      "slide": {
+        "label": "Slide",
+        "desc": "Smooth horizontal side-tracking motion"
+      }
+    }
+  },
+  "preview": {
+    "switchViewTitle": "Switch Camera View",
+    "cameraView": "Generated Cam",
+    "freeView": "Director View",
+    "pyramidGuide": "Wireframe pyramid = Camera position"
+  },
+  "timeline": {
+    "placeholder": "Timeline will appear here after audio analysis",
+    "resetToStart": "Rewind to Start",
+    "stepBack": "Step Back 1 Frame (←)",
+    "stepForward": "Step Forward 1 Frame (→)",
+    "play": "Play (Space)",
+    "pause": "Pause (Space)",
+    "splitCut": "Split Here",
+    "splitCutTooltip": "Split cut into two at current frame",
+    "waveform": "Waveform",
+    "waveformTooltip": "Toggle Energy Waveform Display",
+    "cutsCount": "cuts",
+    "cutTooltip": "#{{number}} ({{time}}s): {{pattern}}{{locked}} (Click to jump)",
+    "lockedTag": " [Locked]",
+    "deleteCutTooltip": "Delete this cut and merge with previous",
+    "locked": "Locked",
+    "lock": "Lock",
+    "patternShort": {
+      "wide": "Wide",
+      "closeup": "Close-up",
+      "highangle": "High-angle",
+      "lowangle": "Low-angle",
+      "orbit": "Orbit",
+      "dolly": "Dolly",
+      "dutch_angle": "Dutch",
+      "tilt_up": "Tilt-up",
+      "snap_dolly": "Snap",
+      "slide": "Slide"
+    }
+  },
+  "progressbar": {
+    "done": "Done",
+    "error": "Error"
+  },
+  "help": {
+    "title": "How to Use & Guide",
+    "close": "Close",
+    "workflow": {
+      "title": "Basic Workflow",
+      "step1Label": "File Input:",
+      "step1Text": "Upload dance motion (.vmd) and music file (.wav / .mp3). (PMX model is optional for auto eye height)",
+      "step2Label": "Generate:",
+      "step2Text": "Click \"Generate Camera Motion\" to automatically build cuts and camera movement synced to the beats.",
+      "step3Label": "Preview:",
+      "step3Text": "Check the realtime 3D stick-figure and music in the preview monitor on the left.",
+      "step4Label": "Fine-tune & Edit:",
+      "step4Text": "Change shot patterns, split cuts (✂), lock favorites (🔒), or undo/redo (Ctrl+Z) to fit your vision.",
+      "step5Label": "Save & Download:",
+      "step5Text": "Download the generated .vmd into MMD. You can also save project progress as a .json file."
+    },
+    "shortcuts": {
+      "title": "Keyboard Shortcuts",
+      "playPause": "Play / Pause",
+      "stepBack": "Step Back 1 Frame",
+      "stepForward": "Step Forward 1 Frame",
+      "undo": "Undo last action",
+      "redo": "Redo action",
+      "arrowLeft": "← Arrow Key",
+      "arrowRight": "→ Arrow Key"
+    },
+    "tips": {
+      "title": "Timeline Editing Tips",
+      "jumpLabel": "One-Click Jump:",
+      "jumpText": "Click any cut card or the timeline bar to instantly warp preview to that scene.",
+      "lockLabel": "Lock Cut:",
+      "lockText": "Locking a cut preserves its pattern and camera angle even when you regenerate/reroll.",
+      "splitLabel": "Split & Merge:",
+      "splitText": "Seek to any frame and click \"Split Here\" to add a cut. Click the trash icon to merge with the previous cut."
+    },
+    "patterns": {
+      "title": "All 10 Camera Patterns",
+      "wideName": "Wide",
+      "wideDesc": "Full-body framing capturing the complete dance routine",
+      "closeupName": "Close-up",
+      "closeupDesc": "Locks onto face and expressions (fixed at beginning)",
+      "highangleName": "High-angle",
+      "highangleDesc": "Three-dimensional top-down shot looking down from above",
+      "lowangleName": "Low-angle",
+      "lowangleDesc": "Dynamic low floor-level angle looking upward",
+      "orbitName": "Orbit",
+      "orbitDesc": "Graceful circular sweep around bust-up angle",
+      "dollyName": "Dolly",
+      "dollyDesc": "Smooth forward/backward straight moving shot",
+      "dutchName": "Dutch-angle",
+      "dutchDesc": "Tilted camera angle providing dramatic dynamic tension",
+      "tiltName": "Tilt-up",
+      "tiltDesc": "Vertical sweep rising from feet to facial expression",
+      "snapName": "Snap-dolly",
+      "snapDesc": "Instant 0.1s rapid zoom-in attack shot",
+      "slideName": "Slide",
+      "slideDesc": "Smooth horizontal tracking sliding past the dancer"
+    },
+    "license": {
+      "title": "Version & License",
+      "developedBy": "Developed by",
+      "p1": "The source code of this software is open-sourced under the <strong class=\"text-slate-300\">MIT License</strong>.",
+      "p2": "Generated camera motions (.vmd) are free to use for both non-commercial and commercial projects, modification, and redistribution.",
+      "p3": "When publishing or redistributing works using the generated VMD, please credit: <code>VMD Camera Generator (taka23)</code>."
+    }
+  }
+}

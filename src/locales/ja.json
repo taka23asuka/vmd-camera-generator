@@ -1,0 +1,230 @@
+{
+  "app": {
+    "title": "VMD Camera Generator",
+    "subtitle": "MMD用カメラモーション自動生成ツール"
+  },
+  "header": {
+    "undo": "戻す",
+    "redo": "進む",
+    "saveProject": "保存",
+    "saveProjectTooltip": "プロジェクトを保存",
+    "saveProjectDisabled": "生成後に保存できます",
+    "loadProject": "読込",
+    "loadProjectTooltip": "プロジェクトを読込",
+    "loadProjectDisabled": "VMDと音声をセットすると読込可能になります",
+    "reset": "リセット",
+    "help": "ヘルプ"
+  },
+  "main": {
+    "previewPlaceholderTitle": "3Dカメラプレビュー",
+    "previewPlaceholderDesc": "VMDと音声を読み込んで生成すると、ここにリアルタイム3D映像が表示されます",
+    "step1Title": "ファイル入力",
+    "vmdDetected": "VMD検出済み（{{count}}フレーム）",
+    "modelDetected": "{{name}}: 目線高さを自動適用（{{bone}} Y: {{height}}）",
+    "settingsTitle": "カメラワーク設定",
+    "generateBtn": "カメラモーションを生成",
+    "generatingBtn": "生成中...",
+    "needBothFiles": "VMDファイルと音声ファイルを両方アップロードしてください",
+    "needVmd": "ダンスモーション（VMD）をアップロードしてください",
+    "needAudio": "音声ファイルをアップロードしてください",
+    "framesGenerated": "{{count}}キーフレーム生成完了",
+    "cutsReady": "{{count}}カット / VMD準備完了",
+    "downloadVmd": "VMDダウンロード",
+    "analyzingAudio": "音声を解析中...",
+    "generatingCamera": "カメラワークを生成中...",
+    "done": "完了",
+    "rebuildingTimeline": "設定ファイルの内容でタイムラインを再構築中...",
+    "confirmFileMismatch": "現在のファイルと、プロジェクト保存時のファイルが異なります。\n\n【保存時のファイル】\n・音声: {{audio}}\n・VMD: {{vmd}}\n\nこのまま読み込むと、カメラワークのタイミングがズレる可能性があります。続行しますか？",
+    "importFailed": "プロジェクトの読み込みに失敗しました。",
+    "generationFailed": "生成中にエラーが発生しました。"
+  },
+  "dropzone": {
+    "vmdLabel": "キャラクターVMD",
+    "vmdDesc": ".vmdファイルをアップロード",
+    "audioLabel": "音声ファイル",
+    "audioDesc": ".wav または .mp3をアップロード",
+    "modelLabel": "モデル（任意）",
+    "modelDesc": ".pmx または .pmd で目線を自動設定",
+    "dropOrClick": "ドロップまたはクリック",
+    "removeFile": "ファイルを削除"
+  },
+  "settings": {
+    "cameraMode": "カメラモード",
+    "modeAuto": "自動演出",
+    "modeFixed": "正面固定",
+    "fixedBannerTitle": "モーション配布・確認用モード",
+    "fixedBannerDesc": "カット割りや演出を行わず、正面固定で「センター＋全ての親」の横移動に滑らかに追従します（高さは固定）。",
+    "targetBone": "ターゲットボーン（追従対象）",
+    "bones": {
+      "センター": "センター ",
+      "全ての親": "全ての親 ",
+      "上半身": "上半身",
+      "頭": "頭"
+    },
+    "beatSensitivity": "ビート感度",
+    "sensitivityLow": "低（少ないカット）",
+    "sensitivityHigh": "高（頻繁なカット）",
+    "cutInterval": "最小カット間隔",
+    "seconds": "{{val}}秒",
+    "intensity": "カメラの激しさ（振幅）",
+    "intensityLow": "控えめ (30%)",
+    "intensityHigh": "激しい (200%)",
+    "baseDistance": "基本距離",
+    "closeupDistance": "アップ時のカメラ距離",
+    "closeHint": "寄り",
+    "farHint": "離れ",
+    "fov": "画角（FOV）",
+    "eyeHeight": "目線の高さ",
+    "heightLow": "低",
+    "heightHigh": "高",
+    "patternsTitle": "カメラワークパターン",
+    "patterns": {
+      "wide": {
+        "label": "引き（ロング）",
+        "desc": "全身を捉える標準的な引き画"
+      },
+      "closeup": {
+        "label": "寄り（アップ）",
+        "desc": "上半身・表情を際立たせるアップ"
+      },
+      "highangle": {
+        "label": "斜め俯瞰",
+        "desc": "斜め上から見下ろす立体的な画角"
+      },
+      "lowangle": {
+        "label": "ローアングル",
+        "desc": "下から見上げる迫力ある画角"
+      },
+      "orbit": {
+        "label": "オービット",
+        "desc": "キャラクターの周りを回り込むカメラ"
+      },
+      "dolly": {
+        "label": "ドリー",
+        "desc": "奥や手前へ滑らかに移動するカメラ"
+      },
+      "dutch_angle": {
+        "label": "ダッチアングル",
+        "desc": "カメラを傾けてダイナミックさを演出"
+      },
+      "tilt_up": {
+        "label": "ティルトアップ",
+        "desc": "足元から顔へ視線が上がっていく動き"
+      },
+      "snap_dolly": {
+        "label": "スナップドリー",
+        "desc": "ビートに合わせて瞬時に引き/寄り"
+      },
+      "slide": {
+        "label": "スライド",
+        "desc": "左右へ滑らかに並走するトラッキング"
+      }
+    }
+  },
+  "preview": {
+    "switchViewTitle": "カメラ視点を切り替え",
+    "cameraView": "生成カメラ",
+    "freeView": "全体視点",
+    "pyramidGuide": "四角錐枠＝カメラ位置"
+  },
+  "timeline": {
+    "placeholder": "音声を解析するとここにタイムラインが表示されます",
+    "resetToStart": "最初に戻る",
+    "stepBack": "1フレーム戻る (←キー)",
+    "stepForward": "1フレーム進む (→キー)",
+    "play": "再生 (Space)",
+    "pause": "一時停止 (Space)",
+    "splitCut": "ここで分割",
+    "splitCutTooltip": "現在の再生フレーム位置でカットを2つに分割",
+    "waveform": "波形",
+    "waveformTooltip": "エネルギー波形の表示/非表示を切り替え",
+    "cutsCount": "カット",
+    "cutTooltip": "#{{number}} ({{time}}秒): {{pattern}}{{locked}}（クリックでジャンプ）",
+    "lockedTag": " [固定中]",
+    "deleteCutTooltip": "このカットを削除して前のカットと結合",
+    "locked": "固定中",
+    "lock": "固定する",
+    "patternShort": {
+      "wide": "引き",
+      "closeup": "寄り",
+      "highangle": "俯瞰",
+      "lowangle": "ローアングル",
+      "orbit": "オービット",
+      "dolly": "ドリー",
+      "dutch_angle": "ダッチ",
+      "tilt_up": "ティルト",
+      "snap_dolly": "スナップ",
+      "slide": "スライド"
+    }
+  },
+  "progressbar": {
+    "done": "完了",
+    "error": "エラー"
+  },
+  "help": {
+    "title": "使い方 ＆ ガイド",
+    "close": "閉じる",
+    "workflow": {
+      "title": "基本のワークフロー",
+      "step1Label": "ファイル入力:",
+      "step1Text": "ダンスモーション（.vmd）と音楽ファイル（.wav / .mp3）をアップロードします。（※必要に応じてお好みでPMXモデルも指定可能）",
+      "step2Label": "生成:",
+      "step2Text": "「カメラモーションを生成」ボタンを押すと、ビートに合わせて自動でカット割りとカメラワークが構築されます。",
+      "step3Label": "プレビュー確認:",
+      "step3Text": "画面左上の3Dモニターで、音楽と3D棒人間の動きをリアルタイムに確認できます。",
+      "step4Label": "微調整・編集:",
+      "step4Text": "気に入らないカットのパターンを変更したり、「✂ 分割」や「🔒 固定」、「Undo/Redo (Ctrl+Z)」で自分好みに追い込みます。",
+      "step5Label": "保存・ダウンロード:",
+      "step5Text": "完成したらVMDをダウンロードしてMMDへ読み込ませます。作業状態をJSONで「保存」することも可能です。"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "playPause": "再生 / 一時停止",
+      "stepBack": "1フレームコマ戻し",
+      "stepForward": "1フレームコマ送り",
+      "undo": "直前の操作に戻す (Undo)",
+      "redo": "やり直す (Redo)",
+      "arrowLeft": "← 矢印キー",
+      "arrowRight": "→ 矢印キー"
+    },
+    "tips": {
+      "title": "タイムライン編集のコツ",
+      "jumpLabel": "ワンクリックジャンプ:",
+      "jumpText": "タイムライン上のカードや時間軸のバーをクリックすると、プレビューが一瞬でそのシーンへワープします。",
+      "lockLabel": "固定（ロック）:",
+      "lockText": "「固定する」を押すと、再生成（リロール）ボタンを押してもそのカットのアングルが維持されます。",
+      "splitLabel": "分割と結合:",
+      "splitText": "再生位置を合わせて「ここで分割」を押すとカットを増やせます。カードのゴミ箱アイコンで前のカットと結合できます。"
+    },
+    "patterns": {
+      "title": "カメラワークパターン全10種",
+      "wideName": "引き（wide）",
+      "wideDesc": "縦画面いっぱいに全身のダンスを収めるフルショット",
+      "closeupName": "寄り（closeup）",
+      "closeupDesc": "表情に完全ロックオンするアイキャッチ（冒頭確定）",
+      "highangleName": "斜め俯瞰（highangle）",
+      "highangleDesc": "上空から見下ろす立体的なショット",
+      "lowangleName": "ローアングル（lowangle）",
+      "lowangleDesc": "床スレスレから全身を捉えるダイナミック煽り",
+      "orbitName": "オービット（orbit）",
+      "orbitDesc": "斜め前を優雅に回り込むバストアップ旋回",
+      "dollyName": "ドリー（dolly）",
+      "dollyDesc": "全身から顔元へ真っ直ぐ迫る・引くムービング",
+      "dutchName": "ダッチアングル（dutch）",
+      "dutchDesc": "斜めに傾きながら迫る疾走感エモショット",
+      "tiltName": "ティルトアップ（tilt）",
+      "tiltDesc": "脚部から顔の表情へ駆け上がる見上げ",
+      "snapName": "スナップドリー（snap）",
+      "snapDesc": "0.1秒で顔面へ急接近するアタックショット",
+      "slideName": "スライド（slide）",
+      "slideDesc": "画面外から流れて通り抜けるトラッキング"
+    },
+    "license": {
+      "title": "バージョン ＆ ライセンス",
+      "developedBy": "Developed by",
+      "p1": "本ソフトウェアのソースコードは <strong class=\"text-slate-300\">MIT License</strong> のもとでオープンソースとして公開されています。",
+      "p2": "生成されたカメラモーション（.vmd）の商用・非商用利用、改変、再配布は自由に行っていただけます。",
+      "p3": "公開・再配布時は <code>VMD Camera Generator (taka23)</code> のクレジット表記をお願いします。"
+    }
+  }
+}

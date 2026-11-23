@@ -1,7 +1,8 @@
 import type React from 'react';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
-import { Eye, Video } from 'lucide-react';
+import { Eye } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { CameraFrame, VMDData, CutInfo } from '@/types';
 import { EYE_HEIGHT_RATIO_CORRECTION } from '@/types';
 
@@ -199,6 +200,7 @@ export function CameraPreview({
   playTrigger,
   eyeHeight = 15,
 }: CameraPreviewProps) {
+  const { t } = useTranslation(); // ← 追加
   const containerRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -242,9 +244,12 @@ export function CameraPreview({
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
-      audio.play().then(() => {
-        onPlayStateChange?.(true);
-      }).catch((e) => console.error('[Preview] Play error:', e));
+      audio
+        .play()
+        .then(() => {
+          onPlayStateChange?.(true);
+        })
+        .catch((e) => console.error('[Preview] Play error:', e));
     } else {
       audio.pause();
       onPlayStateChange?.(false);
@@ -470,7 +475,7 @@ export function CameraPreview({
 
         const RATIO_CORRECTION = EYE_HEIGHT_RATIO_CORRECTION;
         const tx = THREE.MathUtils.lerp(cA.position.x, cB.position.x, t);
-        const ty = THREE.MathUtils.lerp(cA.position.y, cB.position.y, t) / RATIO_CORRECTION;;
+        const ty = THREE.MathUtils.lerp(cA.position.y, cB.position.y, t) / RATIO_CORRECTION;
         const tz = THREE.MathUtils.lerp(cA.position.z, cB.position.z, t);
         targetGroupRef.current.position.set(tx, ty, tz);
 
@@ -508,8 +513,6 @@ export function CameraPreview({
     animId = requestAnimationFrame(renderLoop);
     return () => cancelAnimationFrame(animId);
   }, [cameraFrames, viewMode, onTimeUpdate]);
-
-  {/* src/components/CameraPreview.tsx の return 部分 */ }
 
   return (
     <div className="relative w-full flex justify-center">
@@ -553,15 +556,15 @@ export function CameraPreview({
             ? 'bg-slate-900/80 text-cyan-300 border border-cyan-500/40 hover:bg-slate-800'
             : 'bg-cyan-500/30 text-cyan-200 border border-cyan-400/80 shadow-cyan-500/20'
             }`}
-          title="カメラ視点を切り替え"
+          title={t('preview.switchViewTitle')}
         >
           <Eye size={12} />
-          <span>{viewMode === 'camera' ? '生成カメラ' : '全体視点'}</span>
+          <span>{viewMode === 'camera' ? t('preview.cameraView') : t('preview.freeView')}</span>
         </button>
 
         {viewMode === 'free' && (
           <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 rounded-md bg-slate-900/90 px-2 py-1 text-center text-[9px] text-cyan-300/90 border border-cyan-800/40 backdrop-blur-sm">
-            四角錐枠＝カメラ位置
+            {t('preview.pyramidGuide')}
           </div>
         )}
       </div>

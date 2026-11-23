@@ -15,6 +15,7 @@ import {
   Box,
   Undo2,
   Redo2,
+  Globe,
 } from 'lucide-react';
 import packageJson from '../package.json';
 import { DropZone } from '@/components/DropZone';
@@ -36,6 +37,7 @@ import type {
   CutInfo,
   VMDParseResult,
 } from '@/types';
+import { useTranslation } from 'react-i18next';
 
 type AppPhase = 'idle' | 'analyzing' | 'generating' | 'done' | 'error';
 
@@ -46,6 +48,15 @@ interface HistoryState {
 }
 
 export default function App() {
+  const { t, i18n } = useTranslation();
+
+  // 言語切り替え処理 (JA ⇔ EN)
+  const toggleLanguage = () => {
+    const nextLang = i18n.language.startsWith('ja') ? 'en' : 'ja';
+    i18n.changeLanguage(nextLang);
+  };
+  const isJa = i18n.language.startsWith('ja');
+
   // ------------------------------------------------------------
   // 1. ファイルおよび解析データの状態管理 (Model State)
   // ------------------------------------------------------------
@@ -331,7 +342,7 @@ export default function App() {
     setErrorMsg('');
     setPhase('analyzing');
     setProgress(0);
-    setProgressLabel('音声を解析中...');
+    setProgressLabel(t('main.analyzingAudio'));
 
     try {
       const analysis = await analyzeAudio(
@@ -343,7 +354,7 @@ export default function App() {
       setAudioAnalysis(analysis);
 
       setPhase('generating');
-      setProgressLabel('カメラワークを生成中...');
+      setProgressLabel(t('main.generatingCamera'));
       setProgress(0);
 
       const result = generateCameraMotion(
@@ -359,16 +370,16 @@ export default function App() {
       recordHistory(options, result);
 
       setProgress(1);
-      setProgressLabel('完了');
+      setProgressLabel(t('main.done'));
       setPhase('done');
     } catch (e) {
       console.error('[Generation] Error:', e);
       setErrorMsg(
-        e instanceof Error ? e.message : '生成中にエラーが発生しました。'
+        e instanceof Error ? e.message : t('main.generationFailed')
       );
       setPhase('error');
     }
-  }, [audioFile, vmdFile, vmdParseResult, options, generationResult, recordHistory]);
+  }, [audioFile, vmdFile, vmdParseResult, options, generationResult, recordHistory, t]);
 
   const handleDownload = useCallback(() => {
     if (!generatedBufferRef.current) return;
@@ -515,12 +526,10 @@ export default function App() {
         const isVmdMismatch = projectData.vmdFileName && vmdFile.name !== projectData.vmdFileName;
 
         if (isAudioMismatch || isVmdMismatch) {
-          const warningMsg =
-            `現在のファイルと、プロジェクト保存時のファイルが異なります。\n\n` +
-            `【保存時のファイル】\n` +
-            `・音声: ${projectData.audioFileName ?? '未記録'}\n` +
-            `・VMD: ${projectData.vmdFileName ?? '未記録'}\n\n` +
-            `このまま読み込むと、カメラワークのタイミングがズレる可能性があります。続行しますか？`;
+          const warningMsg = t('main.confirmFileMismatch', {
+            audio: projectData.audioFileName ?? '未記録',
+            vmd: projectData.vmdFileName ?? '未記録',
+          });
 
           if (!window.confirm(warningMsg)) return;
         }
@@ -531,7 +540,7 @@ export default function App() {
         };
 
         setPhase('generating');
-        setProgressLabel('設定ファイルの内容でタイムラインを再構築中...');
+        setProgressLabel(t('main.rebuildingTimeline'));
         setProgress(0.5);
 
         let currentAnalysis = audioAnalysis;
@@ -613,10 +622,10 @@ export default function App() {
             onClick={handleUndo}
             disabled={!canUndo}
             className="flex items-center gap-1 rounded-md border border-slate-700/60 bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 shadow-sm disabled:cursor-not-allowed disabled:opacity-30"
-            title="直前の操作に戻す (Ctrl+Z)"
+            title={`${t('header.undo')} (Ctrl+Z)`}
           >
             <Undo2 size={13} className="text-cyan-400" />
-            <span className="hidden sm:inline">戻す</span>
+            <span className="hidden sm:inline">{t('header.undo')}</span>
           </button>
 
           <button
@@ -624,10 +633,10 @@ export default function App() {
             onClick={handleRedo}
             disabled={!canRedo}
             className="flex items-center gap-1 rounded-md border border-slate-700/60 bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 shadow-sm disabled:cursor-not-allowed disabled:opacity-30"
-            title="やり直す (Ctrl+Y)"
+            title={`${t('header.redo')} (Ctrl+Y)`}
           >
             <Redo2 size={13} className="text-cyan-400" />
-            <span className="hidden sm:inline">進む</span>
+            <span className="hidden sm:inline">{t('header.redo')}</span>
           </button>
 
           <div className="mx-1 h-4 w-px bg-slate-700/60" />
@@ -637,10 +646,10 @@ export default function App() {
             onClick={handleExportProject}
             disabled={!canExport}
             className="flex items-center gap-1.5 rounded-md border border-slate-700/60 bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
-            title={canExport ? 'プロジェクトを保存' : '生成後に保存できます'}
+            title={canExport ? t('header.saveProject') : t('header.saveProjectDisabled')}
           >
             <Save size={13} className="text-cyan-400" />
-            <span>保存</span>
+            <span>{t('header.saveProject')}</span>
           </button>
 
           <button
@@ -648,20 +657,20 @@ export default function App() {
             onClick={() => projectInputRef.current?.click()}
             disabled={!canImport}
             className="flex items-center gap-1.5 rounded-md border border-slate-700/60 bg-slate-800/70 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
-            title={canImport ? 'プロジェクトを読込' : 'VMDと音声をセットすると読込可能になります'}
+            title={canImport ? t('header.loadProject') : t('header.loadProjectDisabled')}
           >
             <FolderOpen size={13} className="text-cyan-400" />
-            <span>読込</span>
+            <span>{t('header.loadProject')}</span>
           </button>
 
           <button
             type="button"
             onClick={reset}
             className="flex items-center gap-1 rounded-md border border-slate-700/60 bg-slate-800/40 px-2.5 py-1 text-xs text-slate-400 transition-colors hover:border-slate-500 hover:text-white"
-            title="リセット"
+            title={t('header.reset')}
           >
             <RotateCcw size={13} />
-            <span>リセット</span>
+            <span>{t('header.reset')}</span>
           </button>
 
           <div className="mx-0.5 h-4 w-px bg-slate-700/60" />
@@ -670,12 +679,34 @@ export default function App() {
             type="button"
             onClick={() => setIsHelpOpen(true)}
             className="flex items-center justify-center h-7 w-7 rounded-md border border-slate-700/60 bg-slate-800/70 text-slate-300 transition-colors hover:border-cyan-500/50 hover:text-cyan-300 shadow-sm"
-            title="使い方・ショートカットガイド"
+            title={t('header.help')}
             aria-label="ヘルプ"
           >
             <Info size={14} className="text-cyan-400" />
           </button>
 
+          <div className="flex items-center rounded-md border border-slate-700/60 bg-slate-800/80 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => i18n.changeLanguage('ja')}
+              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${isJa
+                ? 'bg-cyan-500 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+                }`}
+            >
+              JA
+            </button>
+            <button
+              type="button"
+              onClick={() => i18n.changeLanguage('en')}
+              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${!isJa
+                ? 'bg-cyan-500 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
+                }`}
+            >
+              EN
+            </button>
+          </div>
         </div>
       </header>
 
@@ -704,9 +735,11 @@ export default function App() {
                 <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400">
                   <Video size={20} />
                 </div>
-                <h3 className="text-xs font-semibold text-slate-300">3Dカメラプレビュー</h3>
+                <h3 className="text-xs font-semibold text-slate-300">
+                  {t('main.previewPlaceholderTitle')}
+                </h3>
                 <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
-                  VMDと音声を読み込んで生成すると、ここにリアルタイム3D映像が表示されます
+                  {t('main.previewPlaceholderDesc')}
                 </p>
               </div>
             )}
@@ -716,11 +749,11 @@ export default function App() {
           <div className="space-y-3 min-w-0">
             {/* 1. ファイル入力セクション */}
             <div className="rounded-xl border border-slate-700/40 bg-slate-800/20 p-3 space-y-2">
-              <SectionHeader step="1" title="ファイル入力" icon={<Video size={14} />} />
+              <SectionHeader step="1" title={t('main.step1Title')} icon={<Video size={14} />} />
               <div className="grid gap-2.5 sm:grid-cols-3">
                 <DropZone
-                  label="キャラクターVMD"
-                  description=".vmdファイルをアップロード"
+                  label={t('dropzone.vmdLabel')}
+                  description={t('dropzone.vmdDesc')}
                   accept=".vmd"
                   icon="vmd"
                   file={vmdFile}
@@ -732,8 +765,8 @@ export default function App() {
                   accentColor="#22d3ee"
                 />
                 <DropZone
-                  label="音声ファイル"
-                  description=".wav または .mp3をアップロード"
+                  label={t('dropzone.audioLabel')}
+                  description={t('dropzone.audioDesc')}
                   accept=".wav,.mp3,audio/wav,audio/mpeg"
                   icon="audio"
                   file={audioFile}
@@ -746,8 +779,8 @@ export default function App() {
                   accentColor="#3b82f6"
                 />
                 <DropZone
-                  label="モデル（任意）"
-                  description=".pmx または .pmd で目線を自動設定"
+                  label={t('dropzone.modelLabel')}
+                  description={t('dropzone.modelDesc')}
                   accept=".pmx,.pmd"
                   icon="model"
                   file={modelFile}
@@ -769,7 +802,9 @@ export default function App() {
                 {vmdFile && vmdParseResult && (
                   <div className="flex items-center gap-1.5 rounded-lg border border-cyan-800/30 bg-cyan-900/10 px-2.5 py-1 text-xs text-cyan-300/80">
                     <CheckCircle2 size={13} className="text-cyan-400" />
-                    <span>VMD検出済み（{vmdParseResult.boneCount}フレーム）</span>
+                    <span>
+                      {t('main.vmdDetected', { count: vmdParseResult.boneCount })}
+                    </span>
                   </div>
                 )}
 
@@ -777,7 +812,11 @@ export default function App() {
                   <div className="flex items-center gap-1.5 rounded-lg border border-purple-800/40 bg-purple-900/15 px-2.5 py-1 text-xs text-purple-300/90">
                     <Box size={13} className="text-purple-400" />
                     <span>
-                      {modelEyeInfo.modelName}: 目線高さを自動適用（{modelEyeInfo.matchedBone} Y: {modelEyeInfo.eyeHeight}）
+                      {t('main.modelDetected', {
+                        name: modelEyeInfo.modelName,
+                        bone: modelEyeInfo.matchedBone,
+                        height: modelEyeInfo.eyeHeight,
+                      })}
                     </span>
                   </div>
                 )}
@@ -791,7 +830,9 @@ export default function App() {
                 onClick={() => setShowSettings(!showSettings)}
                 className="flex w-full items-center justify-between px-3.5 py-2.5"
               >
-                <span className="text-xs font-semibold text-slate-200">カメラワーク設定</span>
+                <span className="text-xs font-semibold text-slate-200">
+                  {t('main.settingsTitle')}
+                </span>
                 <ChevronDown
                   size={16}
                   className={`text-slate-500 transition-transform ${showSettings ? '' : '-rotate-90'}`}
@@ -820,16 +861,16 @@ export default function App() {
                   }`}
               >
                 <Sparkles size={15} />
-                {isWorking ? '生成中...' : 'カメラモーションを生成'}
+                {isWorking ? t('main.generatingBtn') : t('main.generateBtn')}
               </button>
 
               {(!audioFile || !vmdFile) && (
                 <p className="text-center text-[11px] text-slate-500">
                   {!vmdFile && !audioFile
-                    ? 'VMDファイルと音声ファイルを両方アップロードしてください'
+                    ? t('main.needBothFiles')
                     : !vmdFile
-                      ? 'ダンスモーション（VMD）をアップロードしてください'
-                      : '音声ファイルをアップロードしてください'}
+                      ? t('main.needVmd')
+                      : t('main.needAudio')}
                 </p>
               )}
 
@@ -841,10 +882,10 @@ export default function App() {
                 <div className="flex items-center justify-between rounded-lg border border-green-800/30 bg-green-900/10 px-3 py-2">
                   <div>
                     <p className="text-xs font-medium text-green-300">
-                      {generationResult.cameraFrames.length}キーフレーム生成完了
+                      {t('main.framesGenerated', { count: generationResult.cameraFrames.length })}
                     </p>
                     <p className="text-[10px] text-green-500/70">
-                      {generationResult.cuts.length}カット / VMD準備完了
+                      {t('main.cutsReady', { count: generationResult.cuts.length })}
                     </p>
                   </div>
                   <button
@@ -853,7 +894,7 @@ export default function App() {
                     className="flex items-center gap-1 rounded-md bg-gradient-to-r from-cyan-500 to-blue-600 px-3 py-1 text-xs font-medium text-white shadow-sm shadow-cyan-500/20 transition-all hover:brightness-110"
                   >
                     <Download size={13} />
-                    VMDダウンロード
+                    {t('main.downloadVmd')}
                   </button>
                 </div>
               )}

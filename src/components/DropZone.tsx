@@ -1,6 +1,7 @@
 import type React from 'react';
 import { useCallback, useRef, useState } from 'react';
 import { UploadCloud, FileAudio, FileText, X, Box } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 // ============================================================
 // コンポーネント Props 定義
@@ -61,6 +62,7 @@ export function DropZone({
   description,
   accentColor,
 }: DropZoneProps) {
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -117,7 +119,8 @@ export function DropZone({
             type="button"
             onClick={onFileClear}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-700/40 hover:text-slate-300"
-            aria-label="ファイルを削除"
+            aria-label={t('dropzone.removeFile')}
+            title={t('dropzone.removeFile')}
           >
             <X size={18} />
           </button>
@@ -136,8 +139,8 @@ export function DropZone({
       onDragLeave={handleDragLeave}
       onClick={() => inputRef.current?.click()}
       className={`cursor-pointer rounded-xl border-2 border-dashed p-6 text-center transition-all ${isDragging
-        ? 'border-cyan-400 bg-cyan-400/10'
-        : 'border-slate-700/50 bg-slate-800/20 hover:border-slate-600 hover:bg-slate-800/40'
+          ? 'border-cyan-400 bg-cyan-400/10'
+          : 'border-slate-700/50 bg-slate-800/20 hover:border-slate-600 hover:bg-slate-800/40'
         }`}
     >
       {/* 非表示のネイティブ file input */}
@@ -174,7 +177,7 @@ export function DropZone({
       {/* 補助テキスト */}
       <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-slate-600">
         <UploadCloud size={14} />
-        <span>ドロップまたはクリック</span>
+        <span>{t('dropzone.dropOrClick')}</span>
       </div>
     </div>
   );
