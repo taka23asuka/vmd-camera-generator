@@ -1,6 +1,6 @@
 # VMD Camera Generator
 
-[📖 日本語版 README はこちら (Japanese README)](./README.md)
+[📖 日本語版 (Japanese)](./README.md) | [📖 中文版 (Chinese)](./README_zh.md)
 
 A web application that analyzes audio beat and waveform energy to automatically generate camera motion (`.vmd`) for MikuMikuDance (MMD) directly in your browser.  
 Optimized primarily for **vertical short-form videos (9:16 portrait)** and **dance music videos** with dynamic, cinematic camerawork.

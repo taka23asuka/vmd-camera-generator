@@ -1,6 +1,6 @@
 # VMD Camera Generator
 
-[📖 English README is available here (英語版はこちら)](./README_en.md)
+[📖 English (英語版)](./README_en.md) | [📖 中文版](./README_zh.md)
 
 音楽のビート（波形エネルギー）を解析し、MikuMikuDance（MMD）用のカメラモーション（`.vmd`）をブラウザ上で自動生成するWebアプリケーションです。  
 主に **ショート動画（縦画面 9:16）やダンスMV** に最適化されたダイナミックなカメラワークを出力します。

@@ -1,0 +1,230 @@
+{
+    "app": {
+        "title": "VMD Camera Generator",
+        "subtitle": "MMD 镜头动作自动生成工具"
+    },
+    "header": {
+        "undo": "撤销",
+        "redo": "重做",
+        "saveProject": "保存",
+        "saveProjectTooltip": "保存工程",
+        "saveProjectDisabled": "生成后即可保存",
+        "loadProject": "打开",
+        "loadProjectTooltip": "打开工程",
+        "loadProjectDisabled": "导入VMD和音频后即可打开工程",
+        "reset": "重置",
+        "help": "帮助"
+    },
+    "main": {
+        "previewPlaceholderTitle": "3D 镜头预览",
+        "previewPlaceholderDesc": "导入 VMD 与音频并生成后，将在此实时显示 3D 预览画面",
+        "step1Title": "文件导入",
+        "vmdDetected": "已识别 VMD（{{count}} 帧）",
+        "modelDetected": "{{name}}: 已自动应用视线高度（{{bone}} Y: {{height}}）",
+        "settingsTitle": "镜头运镜设置",
+        "generateBtn": "生成镜头动作",
+        "generatingBtn": "生成中...",
+        "needBothFiles": "请同时上传 VMD 动作文件与音频文件",
+        "needVmd": "请上传舞蹈动作（.vmd）文件",
+        "needAudio": "请上传音频文件",
+        "framesGenerated": "已生成 {{count}} 个关键帧",
+        "cutsReady": "{{count}} 个分镜 / VMD 已就绪",
+        "downloadVmd": "下载 VMD",
+        "analyzingAudio": "正在分析音频...",
+        "generatingCamera": "正在生成镜头运镜...",
+        "done": "完成",
+        "rebuildingTimeline": "正在根据工程文件重建时间轴...",
+        "confirmFileMismatch": "当前加载的文件与工程保存时的文件不一致。\n\n【保存时的文件】\n· 音频: {{audio}}\n· VMD: {{vmd}}\n\n继续导入可能导致镜头节奏错位。是否继续？",
+        "importFailed": "工程文件导入失败。",
+        "generationFailed": "生成过程中发生错误。"
+    },
+    "dropzone": {
+        "vmdLabel": "人物动作 VMD",
+        "vmdDesc": "上传 .vmd 文件",
+        "audioLabel": "音频文件",
+        "audioDesc": "上传 .wav 或 .mp3 文件",
+        "modelLabel": "模型（可选）",
+        "modelDesc": "导入 .pmx 或 .pmd 自动匹配视线高度",
+        "dropOrClick": "拖拽至此处或点击浏览",
+        "removeFile": "删除文件"
+    },
+    "settings": {
+        "cameraMode": "镜头模式",
+        "modeAuto": "自动运镜",
+        "modeFixed": "正面固定",
+        "fixedBannerTitle": "动作配布 / 预览模式",
+        "fixedBannerDesc": "不进行分镜切换与运镜演出，保持正面视角，平滑追踪“操作中心＋所有父”的水平移动（高度保持固定）。",
+        "targetBone": "目标骨骼（追踪对象）",
+        "bones": {
+            "センター": "中心",
+            "全ての親": "所有亲",
+            "上半身": "上半身",
+            "頭": "头部"
+        },
+        "beatSensitivity": "节拍敏感度",
+        "sensitivityLow": "低（分镜较少）",
+        "sensitivityHigh": "高（分镜密集）",
+        "cutInterval": "最小分镜间隔",
+        "seconds": "{{val}}秒",
+        "intensity": "镜头动态幅度",
+        "intensityLow": "平缓 (30%)",
+        "intensityHigh": "剧烈 (200%)",
+        "baseDistance": "基础距离",
+        "closeupDistance": "特写镜头距离",
+        "closeHint": "近",
+        "farHint": "远",
+        "fov": "视野角度 (FOV)",
+        "eyeHeight": "视线高度",
+        "heightLow": "低",
+        "heightHigh": "高",
+        "patternsTitle": "运镜模式选择",
+        "patterns": {
+            "wide": {
+                "label": "远景（全景）",
+                "desc": "展示全身舞蹈的标准远景全景镜头"
+            },
+            "closeup": {
+                "label": "特写（面部）",
+                "desc": "聚焦于上半身与面部表情的特写镜头"
+            },
+            "highangle": {
+                "label": "斜俯视",
+                "desc": "自斜上方俯瞰的高角度立体视角"
+            },
+            "lowangle": {
+                "label": "仰视",
+                "desc": "贴近地面的低角度仰视动态视角"
+            },
+            "orbit": {
+                "label": "环绕",
+                "desc": "围绕人物半身进行弧线旋转环绕"
+            },
+            "dolly": {
+                "label": "直推拉",
+                "desc": "保持居中平滑推进或拉远的镜头"
+            },
+            "dutch_angle": {
+                "label": "荷兰角（倾斜）",
+                "desc": "通过镜头倾斜营造速度感与视觉张力"
+            },
+            "tilt_up": {
+                "label": "上仰摇镜",
+                "desc": "视线从脚步顺畅上升至面部表情"
+            },
+            "snap_dolly": {
+                "label": "快推拉",
+                "desc": "跟随节奏在瞬间急剧逼近/拉远的冲击性镜头"
+            },
+            "slide": {
+                "label": "平移滑行",
+                "desc": "自画面外平移进入并掠过人物的追踪镜头"
+            }
+        }
+    },
+    "preview": {
+        "switchViewTitle": "切换镜头视角",
+        "cameraView": "生成镜头",
+        "freeView": "全局视角",
+        "pyramidGuide": "线框四棱锥 = 摄像机位置"
+    },
+    "timeline": {
+        "placeholder": "分析音频后将在此显示时间轴",
+        "resetToStart": "回到开头",
+        "stepBack": "后退1帧 (←方向键)",
+        "stepForward": "前进1帧 (→方向键)",
+        "play": "播放 (Space)",
+        "pause": "暂停 (Space)",
+        "splitCut": "在此分割",
+        "splitCutTooltip": "在当前播放帧位置将分镜切分为两个",
+        "waveform": "波形",
+        "waveformTooltip": "切换音频能量波形显示",
+        "cutsCount": "分镜",
+        "cutTooltip": "#{{number}} ({{time}}秒): {{pattern}}{{locked}}（点击跳转）",
+        "lockedTag": " [已固定]",
+        "deleteCutTooltip": "删除此分镜并与上一分镜合并",
+        "locked": "已固定",
+        "lock": "固定",
+        "patternShort": {
+            "wide": "远景",
+            "closeup": "特写",
+            "highangle": "俯视",
+            "lowangle": "仰视",
+            "orbit": "环绕",
+            "dolly": "推拉",
+            "dutch_angle": "倾斜",
+            "tilt_up": "上仰",
+            "snap_dolly": "快推",
+            "slide": "平移"
+        }
+    },
+    "progressbar": {
+        "done": "完成",
+        "error": "错误"
+    },
+    "help": {
+        "title": "使用指南 ＆ 规约",
+        "close": "关闭",
+        "workflow": {
+            "title": "基础工作流",
+            "step1Label": "文件导入:",
+            "step1Text": "上传舞蹈动作（.vmd）和音乐文件（.wav / .mp3）。（※可根据需要导入PMX模型自动匹配视线）",
+            "step2Label": "生成镜头:",
+            "step2Text": "点击“生成镜头动作”按钮，程序将根据音频节拍自动编排分镜与镜头运动。",
+            "step3Label": "实时预览:",
+            "step3Text": "在左侧 3D 监视器中，实时查看动作骨骼与音乐的配合效果。",
+            "step4Label": "微调与编辑:",
+            "step4Text": "可自由更换分镜模式，使用“✂ 分割”、“🔒 固定”以及撤销/重做（Ctrl+Z / Ctrl+Y）进行个性化打磨。",
+            "step5Label": "保存与导出:",
+            "step5Text": "完成后下载 VMD 文件并导入 MMD。也可以将当前工作状态保存为 JSON 工程文件以便日后继续。"
+        },
+        "shortcuts": {
+            "title": "快捷键指南",
+            "playPause": "播放 / 暂停",
+            "stepBack": "后退1帧",
+            "stepForward": "前进1帧",
+            "undo": "撤销上一操作 (Undo)",
+            "redo": "重做操作 (Redo)",
+            "arrowLeft": "← 方向键",
+            "arrowRight": "→ 方向键"
+        },
+        "tips": {
+            "title": "时间轴编辑技巧",
+            "jumpLabel": "一键跳转:",
+            "jumpText": "点击时间轴卡片或时间轴刻度栏，预览画面即可瞬间跳转至该场景。",
+            "lockLabel": "固定分镜:",
+            "lockText": "点击“固定”后，即使重新点击生成，该分镜的运镜模式也会被保留。",
+            "splitLabel": "分割与合并:",
+            "splitText": "将时间对齐后点击“在此分割”即可添加分镜；点击卡片上的废纸篓图标可将其并入上一分镜。"
+        },
+        "patterns": {
+            "title": "全部10种运镜模式说明",
+            "wideName": "远景（wide）",
+            "wideDesc": "全屏幕呈现全身舞蹈的标准全景镜头",
+            "closeupName": "特写（closeup）",
+            "closeupDesc": "精确锁定面部表情的吸睛镜头（首个分镜默认）",
+            "highangleName": "斜俯视（highangle）",
+            "highangleDesc": "自斜上方俯瞰的高角度立体画面",
+            "lowangleName": "低仰视（lowangle）",
+            "lowangleDesc": "紧贴地面仰拍全身的极具冲击力的镜头",
+            "orbitName": "半身环绕（orbit）",
+            "orbitDesc": "围绕人物胸部以上优雅旋转半圈的运镜",
+            "dollyName": "直推拉（dolly）",
+            "dollyDesc": "从全身朝向面部平滑直线逼近/拉远的运镜",
+            "dutchName": "荷兰角（dutch）",
+            "dutchDesc": "通过倾斜构图营造疾走感与情绪张力",
+            "tiltName": "上仰摇镜（tilt）",
+            "tiltDesc": "视线从脚步向上攀升至面部表情",
+            "snapName": "快推（snap）",
+            "snapDesc": "0.1秒内瞬间贴近面部的突击特写镜头",
+            "slideName": "平移滑行（slide）",
+            "slideDesc": "自画外入画平移掠过人物的追踪镜头"
+        },
+        "license": {
+            "title": "版本 ＆ 授权许可",
+            "developedBy": "Developed by",
+            "p1": "本软件的源代码基于 <strong class=\"text-slate-300\">MIT License</strong> 开源。",
+            "p2": "生成的镜头动作（.vmd）支持商业及非商业用途，可自由二次修改与再分发。",
+            "p3": "在公开作品或分发数据时，请务必在视频简介或职员表中注明署名：<code>VMD Camera Generator (taka23)</code>。"
+        }
+    }
+}

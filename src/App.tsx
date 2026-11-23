@@ -50,12 +50,12 @@ interface HistoryState {
 export default function App() {
   const { t, i18n } = useTranslation();
 
-  // 言語切り替え処理 (JA ⇔ EN)
-  const toggleLanguage = () => {
-    const nextLang = i18n.language.startsWith('ja') ? 'en' : 'ja';
-    i18n.changeLanguage(nextLang);
-  };
-  const isJa = i18n.language.startsWith('ja');
+  // 現在の選択言語コード（'ja' | 'en' | 'zh'）を判定
+  const currentLang = i18n.language?.startsWith('ja')
+    ? 'ja'
+    : i18n.language?.startsWith('zh')
+      ? 'zh'
+      : 'en';
 
   // ------------------------------------------------------------
   // 1. ファイルおよび解析データの状態管理 (Model State)
@@ -685,13 +685,14 @@ export default function App() {
             <Info size={14} className="text-cyan-400" />
           </button>
 
+          {/* 言語切り替えセグメントボタン (JA | EN | 中文) */}
           <div className="flex items-center rounded-md border border-slate-700/60 bg-slate-800/80 p-0.5 text-xs">
             <button
               type="button"
               onClick={() => i18n.changeLanguage('ja')}
-              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${isJa
-                ? 'bg-cyan-500 text-white shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
+              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'ja'
+                  ? 'bg-cyan-500 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
                 }`}
             >
               JA
@@ -699,12 +700,22 @@ export default function App() {
             <button
               type="button"
               onClick={() => i18n.changeLanguage('en')}
-              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${!isJa
-                ? 'bg-cyan-500 text-white shadow-sm'
-                : 'text-slate-400 hover:text-slate-200'
+              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'en'
+                  ? 'bg-cyan-500 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
                 }`}
             >
               EN
+            </button>
+            <button
+              type="button"
+              onClick={() => i18n.changeLanguage('zh')}
+              className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'zh'
+                  ? 'bg-cyan-500 text-white shadow-sm'
+                  : 'text-slate-400 hover:text-slate-200'
+                }`}
+            >
+              中文
             </button>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import ja from './locales/ja.json';
 import en from './locales/en.json';
+import zh from './locales/zh.json';
 
 i18n
   .use(LanguageDetector)
@@ -12,9 +13,10 @@ i18n
     resources: {
       ja: { translation: ja },
       en: { translation: en },
+      zh: { translation: zh },
     },
     fallbackLng: 'ja', // デフォルトフォールバック
-    supportedLngs: ['ja', 'en'],
+    supportedLngs: ['ja', 'en', 'zh'],
     detection: {
       order: ['localStorage', 'navigator'],
       caches: ['localStorage'],
