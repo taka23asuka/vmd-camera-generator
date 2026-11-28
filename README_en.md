@@ -32,6 +32,8 @@ Analyzes audio energy (chorus/climax vs. calm intro) and rhythm to dynamically s
 - **Tilt-up:** Vertical sweep rising from the feet and footsteps up to the facial expression.
 - **Snap-dolly:** Instant 0.1-second rapid zoom-in attack shot synced with heavy beats.
 - **Slide:** Smooth tracking shot entering from off-screen and sliding past the dancer.
+- **Footwork:** Close low-angle shot focusing on dance steps and shoe details.
+- **Tilt-down:** Vertical sweep smoothly moving down from facial closeup to feet.
 
 - **Camera Intensity (Scale) Slider:** Easily adjust camerawork amplitude from 30% (subtle/ballad) up to 200% (intense/EDM).
 
