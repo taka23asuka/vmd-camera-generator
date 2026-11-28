@@ -118,6 +118,14 @@
       "slide": {
         "label": "Slide",
         "desc": "Smooth horizontal side-tracking motion"
+      },
+      "footwork": {
+        "label": "Footwork",
+        "desc": "Close-up low-angle framing tracking footwork and steps"
+      },
+      "tilt_down": {
+        "label": "Tilt-down",
+        "desc": "Vertical downward sweep from face to feet"
       }
     }
   },
@@ -154,7 +162,9 @@
       "dutch_angle": "Dutch",
       "tilt_up": "Tilt-up",
       "snap_dolly": "Snap",
-      "slide": "Slide"
+      "slide": "Slide",
+      "footwork": "Feet",
+      "tilt_down": "Tilt-dn"
     }
   },
   "progressbar": {
@@ -217,7 +227,11 @@
       "snapName": "Snap-dolly",
       "snapDesc": "Instant 0.1s rapid zoom-in attack shot",
       "slideName": "Slide",
-      "slideDesc": "Smooth horizontal tracking sliding past the dancer"
+      "slideDesc": "Smooth horizontal tracking sliding past the dancer",
+      "footworkName": "Footwork",
+      "footworkDesc": "Close low-angle shot focusing on dance steps and shoe details",
+      "tiltDownName": "Tilt-down",
+      "tiltDownDesc": "Vertical sweep smoothly moving down from facial closeup to feet"
     },
     "license": {
       "title": "Version & License",

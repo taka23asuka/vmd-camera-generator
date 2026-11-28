@@ -90,37 +90,49 @@ function selectPatternWithEnergy(
 
   // 音量エネルギーに応じた動的重み変調
   if (energy > 0.6) {
+    // 【高エネルギー・サビ・盛り上がり】
     if (weights.snap_dolly) weights.snap_dolly *= 2.6;
     if (weights.dolly) weights.dolly *= 2.4;
     if (weights.lowangle) weights.lowangle *= 2.0;
+    if (weights.footwork) weights.footwork *= 1.8;   // ← 追加: 激しいダンスステップで足元が映える
     if (weights.dutch_angle) weights.dutch_angle *= 1.8;
     if (weights.slide) weights.slide *= 1.6;
     if (weights.orbit) weights.orbit *= 1.6;
     if (weights.highangle) weights.highangle *= 1.3;
+    if (weights.tilt_down) weights.tilt_down *= 1.1; // ← 追加
     if (weights.wide) weights.wide *= 0.5;
     if (weights.closeup) weights.closeup *= 0.8;
   } else if (energy < 0.35) {
+    // 【低エネルギー・イントロ・静けさ】
     if (weights.closeup) weights.closeup *= 2.2;
     if (weights.tilt_up) weights.tilt_up *= 2.0;
+    if (weights.tilt_down) weights.tilt_down *= 1.8;
     if (weights.wide) weights.wide *= 1.8;
     if (weights.slide) weights.slide *= 1.4;
     if (weights.orbit) weights.orbit *= 1.2;
+    if (weights.footwork) weights.footwork *= 0.6;
     if (weights.dolly) weights.dolly *= 0.4;
     if (weights.snap_dolly) weights.snap_dolly *= 0.2;
     if (weights.lowangle) weights.lowangle *= 0.5;
   }
 
   if (cutDuration < 1.8) {
+    // 【短いカット・テンポが速い】
     if (weights.snap_dolly) weights.snap_dolly *= 2.0;
     if (weights.closeup) weights.closeup *= 1.5;
     if (weights.dolly) weights.dolly *= 1.5;
+    if (weights.footwork) weights.footwork *= 1.4;
     if (weights.lowangle) weights.lowangle *= 1.3;
+    if (weights.tilt_down) weights.tilt_down *= 0.7;
     if (weights.wide) weights.wide *= 0.6;
   } else if (cutDuration > 3.0) {
+    // 【長いカット・ゆったり】
     if (weights.orbit) weights.orbit *= 2.0;
     if (weights.slide) weights.slide *= 1.8;
     if (weights.wide) weights.wide *= 1.6;
+    if (weights.tilt_down) weights.tilt_down *= 1.5;
     if (weights.closeup) weights.closeup *= 0.7;
+    if (weights.footwork) weights.footwork *= 0.6;
     if (weights.snap_dolly) weights.snap_dolly *= 0.5;
   }
 
@@ -373,8 +385,9 @@ export function generateCameraMotion(
     const isLocked = existing?.isLocked ?? false;
 
     let pattern: CameraPattern;
-    // 既存カットがある場合（手動分割・結合・ロック含む）はそのパターンを保持
-    if (existing) {
+    // ロック（isLocked: true）されているカットのみ前回のパターンを厳密に保持し、
+    // ロックされていないカットは「カメラモーション生成」を押すたびに新しく再抽選する！
+    if (existing && existing.isLocked) {
       pattern = existing.pattern;
     } else {
       pattern = selectPatternWithEnergy(

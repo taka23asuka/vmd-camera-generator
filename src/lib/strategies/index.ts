@@ -9,6 +9,8 @@ import { dutchAngleStrategy } from './dutchAngle';
 import { tiltUpStrategy } from './tiltUp';
 import { snapDollyStrategy } from './snapDolly';
 import { slideStrategy } from './slide';
+import { footworkStrategy } from './footwork';
+import { tiltDownStrategy } from './tiltDown';
 
 /**
  * すべてのカメラワーク・ストラテジーを集約した辞書マップ (Registry)
@@ -24,6 +26,8 @@ export const CAMERA_STRATEGIES: Record<CameraPattern, CameraPatternStrategy> = {
   tilt_up: tiltUpStrategy,
   snap_dolly: snapDollyStrategy,
   slide: slideStrategy,
+  footwork: footworkStrategy,
+  tilt_down: tiltDownStrategy,
 };
 
 // 各ストラテジーも個別エクスポート
@@ -38,4 +42,6 @@ export {
   tiltUpStrategy,
   snapDollyStrategy,
   slideStrategy,
+  footworkStrategy,
+  tiltDownStrategy,
 };

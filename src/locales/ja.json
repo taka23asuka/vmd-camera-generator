@@ -118,6 +118,14 @@
       "slide": {
         "label": "スライド",
         "desc": "左右へ滑らかに並走するトラッキング"
+      },
+      "footwork": {
+        "label": "足元ステップ",
+        "desc": "ステップや足元を捉えるローアングル近接"
+      },
+      "tilt_down": {
+        "label": "ティルトダウン",
+        "desc": "顔から足元へ視線が下がる見下ろし"
       }
     }
   },
@@ -152,9 +160,11 @@
       "orbit": "オービット",
       "dolly": "ドリー",
       "dutch_angle": "ダッチ",
-      "tilt_up": "ティルト",
+      "tilt_up": "ティルト上",
       "snap_dolly": "スナップ",
-      "slide": "スライド"
+      "slide": "スライド",
+      "footwork": "足元",
+      "tilt_down": "ティルト下"
     }
   },
   "progressbar": {
@@ -212,12 +222,16 @@
       "dollyDesc": "全身から顔元へ真っ直ぐ迫る・引くムービング",
       "dutchName": "ダッチアングル（dutch）",
       "dutchDesc": "斜めに傾きながら迫る疾走感エモショット",
-      "tiltName": "ティルトアップ（tilt）",
+      "tiltName": "ティルトアップ（tilt_up）",
       "tiltDesc": "脚部から顔の表情へ駆け上がる見上げ",
       "snapName": "スナップドリー（snap）",
       "snapDesc": "0.1秒で顔面へ急接近するアタックショット",
       "slideName": "スライド（slide）",
-      "slideDesc": "画面外から流れて通り抜けるトラッキング"
+      "slideDesc": "画面外から流れて通り抜けるトラッキング",
+      "footworkName": "足元ステップ（footwork）",
+      "footworkDesc": "ステップワークや靴さばきを捉える低空近接ショット",
+      "tiltDownName": "ティルトダウン（tilt_down）",
+      "tiltDownDesc": "顔のアップから脚部へ視線を流し降ろす見下ろしショット"
     },
     "license": {
       "title": "バージョン ＆ ライセンス",

@@ -96,7 +96,20 @@ export default function App() {
     cameraMode: 'auto',
     beatSensitivity: 0.6,
     cutInterval: 1.5,
-    patterns: ['wide', 'closeup', 'highangle', 'lowangle', 'orbit', 'dolly', 'dutch_angle', 'tilt_up', 'snap_dolly', 'slide'],
+    patterns: [
+      'wide',
+      'closeup',
+      'highangle',
+      'lowangle',
+      'orbit',
+      'dolly',
+      'dutch_angle',
+      'tilt_up',
+      'snap_dolly',
+      'slide',
+      'footwork',
+      'tilt_down',
+    ],
     transitions: [],
     lookAtBone: 'センター',
     baseDistance: 45,
@@ -357,12 +370,21 @@ export default function App() {
       setProgressLabel(t('main.generatingCamera'));
       setProgress(0);
 
+      // ロックされたカットがある場合のみ、既存のカット構成（枠・固定パターン）を引き継ぐ。
+      // ロックがない場合や正面固定モードからの切り替え時は、最新設定でビートから新しく生成する。
+      const hasLockedCuts = generationResult?.cuts.some((c) => c.isLocked);
+      const shouldUseExistingCuts =
+        options.cameraMode === 'auto' &&
+        hasLockedCuts &&
+        generationResult &&
+        generationResult.cuts.length > 1;
+
       const result = generateCameraMotion(
         analysis,
         vmdParseResult?.data ?? null,
         {
           ...options,
-          existingCuts: generationResult?.cuts,
+          existingCuts: shouldUseExistingCuts ? generationResult?.cuts : undefined,
         },
         (p) => setProgress(p)
       );
@@ -691,8 +713,8 @@ export default function App() {
               type="button"
               onClick={() => i18n.changeLanguage('ja')}
               className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'ja'
-                  ? 'bg-cyan-500 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-cyan-500 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
                 }`}
             >
               JA
@@ -701,8 +723,8 @@ export default function App() {
               type="button"
               onClick={() => i18n.changeLanguage('en')}
               className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'en'
-                  ? 'bg-cyan-500 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-cyan-500 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
                 }`}
             >
               EN
@@ -711,8 +733,8 @@ export default function App() {
               type="button"
               onClick={() => i18n.changeLanguage('zh')}
               className={`rounded px-1.5 py-0.5 text-[11px] font-semibold transition-all ${currentLang === 'zh'
-                  ? 'bg-cyan-500 text-white shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200'
+                ? 'bg-cyan-500 text-white shadow-sm'
+                : 'text-slate-400 hover:text-slate-200'
                 }`}
             >
               中文

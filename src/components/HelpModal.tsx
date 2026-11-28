@@ -194,6 +194,14 @@ export function HelpModal({ isOpen, onClose }: HelpModalProps) {
                 <strong className="text-slate-200">{t('help.patterns.slideName')}:</strong><br />
                 {t('help.patterns.slideDesc')}
               </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-800/20 p-2.5">
+                <strong className="text-slate-200">{t('help.patterns.footworkName')}:</strong><br />
+                {t('help.patterns.footworkDesc')}
+              </div>
+              <div className="rounded-lg border border-slate-800 bg-slate-800/20 p-2.5">
+                <strong className="text-slate-200">{t('help.patterns.tiltDownName')}:</strong><br />
+                {t('help.patterns.tiltDownDesc')}
+              </div>
             </div>
           </section>
 

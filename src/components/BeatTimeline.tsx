@@ -72,6 +72,8 @@ const PATTERN_COLORS: Record<CameraPattern, string> = {
   tilt_up: '#eab308',
   snap_dolly: '#f43f5e',
   slide: '#10b981',
+  footwork: '#84cc16',
+  tilt_down: '#f59e0b',
 };
 
 // ============================================================

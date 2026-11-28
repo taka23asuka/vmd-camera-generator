@@ -101,7 +101,9 @@ export type CameraPattern =
   | 'dutch_angle'
   | 'tilt_up'
   | 'snap_dolly'
-  | 'slide';
+  | 'slide'
+  | 'footwork'
+  | 'tilt_down';
 
 /** カメラトランジションの識別子 */
 export type CameraTransition = 'whip' | 'spin';
@@ -176,16 +178,78 @@ export interface CameraGenerationOptions {
  * UI選択用カメラワークパターン定義一覧
  */
 export const CAMERA_PATTERNS: CameraPatternInfo[] = [
-  { type: 'wide', label: '引き（ロング）', description: '全体を映すフルショット', icon: 'Wide' },
-  { type: 'closeup', label: '寄り（アップ）', description: '顔に寄ったクローズアップ', icon: 'Closeup' },
-  { type: 'highangle', label: '斜め俯瞰', description: '上から見下ろすハイアングル', icon: 'HighAngle' },
-  { type: 'lowangle', label: 'ローアングル', description: '足元から見上げる煽りショット', icon: 'LowAngle' },
-  { type: 'orbit', label: 'オービット', description: '斜め前を回り込む旋回ショット', icon: 'Orbit' },
-  { type: 'dolly', label: 'ドリー', description: '真っ直ぐ迫る・引くムービングショット', icon: 'Dolly' },
-  { type: 'dutch_angle', label: 'ダッチアングル', description: '斜めに傾けたエモいショット', icon: 'RotateCw' },
-  { type: 'tilt_up', label: 'ティルトアップ', description: '足元から顔へ見上げるショット', icon: 'ArrowUp' },
-  { type: 'snap_dolly', label: 'スナップドリー', description: '一瞬で顔面へ急接近するアタックショット', icon: 'Zap' },
-  { type: 'slide', label: 'スライド', description: '画面外から流れて通り抜けるショット', icon: 'MoveHorizontal' },
+  {
+    type: 'wide',
+    label: '引き（ロング）',
+    description: '全体を映すフルショット',
+    icon: 'Wide'
+  },
+  {
+    type: 'closeup',
+    label: '寄り（アップ）',
+    description: '顔に寄ったクローズアップ',
+    icon: 'Closeup'
+  },
+  {
+    type: 'highangle',
+    label: '斜め俯瞰',
+    description: '上から見下ろすハイアングル',
+    icon: 'HighAngle'
+  },
+  {
+    type: 'lowangle',
+    label: 'ローアングル',
+    description: '足元から見上げる煽りショット',
+    icon: 'LowAngle'
+  },
+  {
+    type: 'orbit',
+    label: 'オービット',
+    description: '斜め前を回り込む旋回ショット',
+    icon: 'Orbit'
+  },
+  {
+    type: 'dolly',
+    label: 'ドリー',
+    description: '真っ直ぐ迫る・引くムービングショット',
+    icon: 'Dolly'
+  },
+  {
+    type: 'dutch_angle',
+    label: 'ダッチアングル',
+    description: '斜めに傾けたエモいショット',
+    icon: 'RotateCw'
+  },
+  {
+    type: 'tilt_up',
+    label: 'ティルトアップ',
+    description: '足元から顔へ見上げるショット',
+    icon: 'ArrowUp'
+  },
+  {
+    type: 'snap_dolly',
+    label: 'スナップドリー',
+    description: '一瞬で顔面へ急接近するアタックショット',
+    icon: 'Zap'
+  },
+  {
+    type: 'slide',
+    label: 'スライド',
+    description: '画面外から流れて通り抜けるショット',
+    icon: 'MoveHorizontal'
+  },
+  {
+    type: 'footwork',
+    label: '足元ステップ',
+    description: 'ステップや足元を捉えるローアングル近接',
+    icon: 'Footprints'
+  },
+  {
+    type: 'tilt_down',
+    label: 'ティルトダウン',
+    description: '顔から足元へ視線が下がる見下ろし',
+    icon: 'ArrowDown'
+  },
 ];
 
 /**
